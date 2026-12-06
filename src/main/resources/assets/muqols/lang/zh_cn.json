@@ -14,8 +14,14 @@
   "muqols.configuration.section.muqols.common.toml": "更多实用 QoL 物品",
   "muqols.configuration.section.muqols.common.toml.title": "更多实用 QoL 物品",
   "muqols.configuration.enableMultitool": "启用多功能工具",
-  "item.muqols.flight_ring": "飞行指环",
-  "tooltip.muqols.flight_ring": "放在背包或副手中即可飞行",
-  "pack.muqols.flight_ring": "MuQoLS 飞行指环 Curios 数据",
-  "muqols.configuration.enableFlightRing": "启用飞行指环"
+  "muqols.configuration.enableFlightRing": "启用飞行指环",
+  "muqols.configuration.enableMagicFlightRing": "启用魔法飞行指环",
+  "muqols.configuration.enableElectricFlightRing": "启用电力飞行指环",
+  "item.muqols.magic_flight_ring": "魔法飞行指环",
+  "item.muqols.electric_flight_ring": "电力飞行指环",
+  "tooltip.muqols.electric_flight_ring": "消耗 20 FE/t 飞行",
+  "tooltip.muqols.electric_flight_ring.energy": "能量：%s / %s FE",
+  "tooltip.muqols.electric_flight_ring.empty": "没有能量，请使用兼容的充能设备",
+  "tooltip.muqols.disabled": "此物品已在配置中被禁用",
+  "pack.muqols.flight_ring": "MuQoLS 飞行指环 Curios 数据"
 }

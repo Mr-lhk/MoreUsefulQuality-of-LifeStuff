@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "muqols:flight_ring"
+    "muqols:magic_flight_ring",
+    "muqols:electric_flight_ring"
   ]
 }

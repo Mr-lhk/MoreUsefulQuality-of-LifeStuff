@@ -23,14 +23,16 @@ public class ModItems {
     public static final DeferredItem<Item> TAB_ICON =
             ITEMS.register("tab_icon", () -> new Item(new Item.Properties()));
 
-    // 创造模式物品栏的展示顺序（多功能工具 + 飞行指环），关闭的功能不会出现在这里。
+    // 注册总开关关闭时对应物品不应存在
     private static final List<DeferredItem<? extends Item>> CREATIVE_ITEMS = new ArrayList<>();
 
-    // 飞行指环只在配置开启时注册；关闭时为 null。
+    // 两个飞行指环只在注册总开关开启时注册；关闭时为 null
     @Nullable
-    private static DeferredItem<FlightRingItem> flightRing;
+    private static DeferredItem<FlightRingItem> magicFlightRing;
+    @Nullable
+    private static DeferredItem<ElectricFlightRingItem> electricFlightRing;
 
-    public static void register(IEventBus eventBus, boolean includeMultitools, boolean includeFlightRing) {
+    public static void register(IEventBus eventBus, boolean includeMultitools, boolean includeFlightRings) {
         if (includeMultitools) {
             registerMultitool("wooden_multitool", Tiers.WOOD, 6.0F, new Item.Properties());
             registerMultitool("stone_multitool", Tiers.STONE, 7.0F, new Item.Properties());
@@ -40,10 +42,13 @@ public class ModItems {
             registerMultitool("netherite_multitool", Tiers.NETHERITE, 5.0F, new Item.Properties().fireResistant());
         }
 
-        if (includeFlightRing) {
-            flightRing = ITEMS.register("flight_ring",
+        if (includeFlightRings) {
+            magicFlightRing = ITEMS.register("magic_flight_ring",
                     () -> new FlightRingItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
-            CREATIVE_ITEMS.add(flightRing);
+            electricFlightRing = ITEMS.register("electric_flight_ring",
+                    () -> new ElectricFlightRingItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+            CREATIVE_ITEMS.add(magicFlightRing);
+            CREATIVE_ITEMS.add(electricFlightRing);
         }
 
         ITEMS.register(eventBus);
@@ -59,8 +64,13 @@ public class ModItems {
     }
 
     @Nullable
-    public static DeferredItem<FlightRingItem> flightRing() {
-        return flightRing;
+    public static DeferredItem<FlightRingItem> magicFlightRing() {
+        return magicFlightRing;
+    }
+
+    @Nullable
+    public static DeferredItem<ElectricFlightRingItem> electricFlightRing() {
+        return electricFlightRing;
     }
 
     // 方块的 BlockItem 也在本类注册（依赖方向固定为 ModItems -> ModBlocks），例如：

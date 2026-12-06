@@ -16,7 +16,8 @@ public class ModCreativeModeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MOD_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MoreUsefulQualityofLifeStuff.MOD_ID);
 
-    // 注册创造模式物品栏。被配置关闭的内容不会出现在这里。
+    // 注册创造模式物品栏。注册总开关关闭的内容不会出现在这里；
+    // 仅功能开关关闭的物品仍会显示。
     public static final Supplier<CreativeModeTab> MUQOLS_TAB =
             CREATIVE_MOD_TABS.register("muqols_tab", () -> CreativeModeTab.builder()
                     .icon(() -> new ItemStack(ModItems.TAB_ICON.get()))

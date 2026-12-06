@@ -1,7 +1,10 @@
 package com.li.muqols.compat.curios;
 
+import java.util.List;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 
 /**
@@ -22,12 +25,12 @@ public final class CuriosCompat {
     }
 
     /**
-     * 把飞行指环注册为 Curios 物品，使其可以放进“戒指”槽位。
+     * 把指环注册为 Curios 物品，使其可以放进“戒指”槽位。
      * 未安装 Curios 时什么也不做。
      */
-    public static void registerFlightRing(Item ring) {
+    public static void registerRing(Item ring) {
         if (isLoaded()) {
-            CuriosIntegration.registerFlightRing(ring);
+            CuriosIntegration.registerRing(ring);
         }
     }
 
@@ -37,5 +40,12 @@ public final class CuriosCompat {
      */
     public static boolean isRingEquipped(Player player, Item ring) {
         return isLoaded() && CuriosIntegration.isRingEquipped(player, ring);
+    }
+
+    /**
+     * 返回玩家 Curios 槽位中的全部匹配指环。未安装 Curios 时返回空列表。
+     */
+    public static List<ItemStack> findRingStacks(Player player, Item ring) {
+        return isLoaded() ? CuriosIntegration.findRingStacks(player, ring) : List.of();
     }
 }

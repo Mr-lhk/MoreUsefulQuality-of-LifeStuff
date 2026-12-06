@@ -28,15 +28,25 @@ public final class Config {
             .define("enableMultitool", true);
 
     public static final ModConfigSpec.BooleanValue ENABLE_FLIGHT_RING = BUILDER
-            .comment("Enable flight ring item.",
+            .comment("Enable flight rings (magic and electric).",
                     "Requires a restart of the game or server to take effect.",
                     "Warn: Client and server must use the same value, otherwise their item registries will differ.")
             .define("enableFlightRing", true);
 
+    public static final ModConfigSpec.BooleanValue ENABLE_MAGIC_FLIGHT_RING = BUILDER
+            .comment("Enable the magic flight ring's flight ability.",
+                    "Requires a restart of the game or server to take effect.")
+            .define("enableMagicFlightRing", true);
+
+    public static final ModConfigSpec.BooleanValue ENABLE_ELECTRIC_FLIGHT_RING = BUILDER
+            .comment("Enable the electric flight ring's flight ability.",
+                    "Requires a restart of the game or server to take effect.")
+            .define("enableElectricFlightRing", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private static final boolean MULTITOOL_ENABLED = readBooleanFlag("enableMultitool");
-    private static final boolean FLIGHT_RING_ENABLED = readBooleanFlag("enableFlightRing");
+    private static final boolean FLIGHT_RINGS_ENABLED = readBooleanFlag("enableFlightRing");
 
     private Config() {
     }
@@ -45,8 +55,25 @@ public final class Config {
         return MULTITOOL_ENABLED;
     }
 
-    public static boolean isFlightRingEnabled() {
-        return FLIGHT_RING_ENABLED;
+    /**
+     * 注册总开关：决定两个飞行指环是否注册。在注册阶段读取，使用启动早期读取的值。
+     */
+    public static boolean isFlightRingsEnabled() {
+        return FLIGHT_RINGS_ENABLED;
+    }
+
+    /**
+     * 功能开关：决定魔法指环能否授予飞行。
+     */
+    public static boolean isMagicFlightRingEnabled() {
+        return ENABLE_MAGIC_FLIGHT_RING.get();
+    }
+
+    /**
+     * 功能开关：决定电力指环能否授予飞行。
+     */
+    public static boolean isElectricFlightRingEnabled() {
+        return ENABLE_ELECTRIC_FLIGHT_RING.get();
     }
 
     /**

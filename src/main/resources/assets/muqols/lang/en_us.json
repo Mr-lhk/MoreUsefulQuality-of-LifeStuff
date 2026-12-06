@@ -14,8 +14,14 @@
   "muqols.configuration.section.muqols.common.toml": "More Useful Quality-of-Life Stuff",
   "muqols.configuration.section.muqols.common.toml.title": "More Useful Quality-of-Life Stuff",
   "muqols.configuration.enableMultitool": "Enable Multitools",
-  "item.muqols.flight_ring": "Flight Ring",
-  "tooltip.muqols.flight_ring": "Keep it in your inventory or offhand to fly in survival and adventure",
-  "pack.muqols.flight_ring": "MuQoLS Flight Ring Curios Data",
-  "muqols.configuration.enableFlightRing": "Enable Flight Ring"
+  "muqols.configuration.enableFlightRing": "Enable Flight Rings",
+  "muqols.configuration.enableMagicFlightRing": "Enable Magic Flight Ring",
+  "muqols.configuration.enableElectricFlightRing": "Enable Electric Flight Ring",
+  "item.muqols.magic_flight_ring": "Magic Flight Ring",
+  "item.muqols.electric_flight_ring": "Electric Flight Ring",
+  "tooltip.muqols.electric_flight_ring": "Flying drains 20 FE/t",
+  "tooltip.muqols.electric_flight_ring.energy": "Energy: %s / %s FE",
+  "tooltip.muqols.electric_flight_ring.empty": "No energy; charge it with a compatible energy source",
+  "tooltip.muqols.disabled": "This item is disabled in the config",
+  "pack.muqols.flight_ring": "MuQoLS Flight Rings Curios Data"
 }

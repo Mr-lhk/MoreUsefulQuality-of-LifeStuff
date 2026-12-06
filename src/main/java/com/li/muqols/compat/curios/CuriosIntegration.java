@@ -1,8 +1,12 @@
 package com.li.muqols.compat.curios;
 
+import java.util.List;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 /**
@@ -15,7 +19,7 @@ final class CuriosIntegration {
     private CuriosIntegration() {
     }
 
-    static void registerFlightRing(Item ring) {
+    static void registerRing(Item ring) {
         // ICurioItem 的所有方法都有默认实现，这里只需要把物品与能力关联起来。
         CuriosApi.registerCurio(ring, new ICurioItem() {
         });
@@ -25,5 +29,11 @@ final class CuriosIntegration {
         return CuriosApi.getCuriosInventory(player)
                 .map(inventory -> !inventory.findCurios(ring).isEmpty())
                 .orElse(false);
+    }
+
+    static List<ItemStack> findRingStacks(Player player, Item ring) {
+        return CuriosApi.getCuriosInventory(player)
+                .map(inventory -> inventory.findCurios(ring).stream().map(SlotResult::stack).toList())
+                .orElse(List.of());
     }
 }
